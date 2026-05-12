@@ -16,7 +16,7 @@ interface TugasDao {
     suspend fun update(tugas: Tugas)
 
     @Query("SELECT * FROM tugas ORDER BY tanggal DESC")
-    fun getTask(): Flow<List<Tugas>>
+    fun getTugas(): Flow<List<Tugas>>
 
     @Query("SELECT * FROM tugas WHERE id = :id")
     suspend fun getTugasById(id: Long): Tugas?
@@ -24,3 +24,6 @@ interface TugasDao {
     @Query("DELETE FROM tugas WHERE id = :id")
     suspend fun deleteById(id: Long)
 }
+
+
+
