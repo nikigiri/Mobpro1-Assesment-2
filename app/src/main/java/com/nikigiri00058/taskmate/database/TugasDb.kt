@@ -7,7 +7,7 @@ import androidx.room.RoomDatabase
 import com.nikigiri00058.taskmate.model.Tugas
 
 
-@Database(entities = [Tugas ::class ], version = 2, exportSchema = false)
+@Database(entities = [Tugas ::class ], version = 3, exportSchema = false)
 abstract class TugasDb : RoomDatabase() {
     abstract val  dao : TugasDao
     companion object {

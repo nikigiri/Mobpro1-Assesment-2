@@ -9,6 +9,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.nikigiri00058.taskmate.ui.screen.DetailScreen
 import com.nikigiri00058.taskmate.ui.screen.MainScreen
+import com.nikigiri00058.taskmate.ui.screen.RecycleBinScreen
 
 @Composable
 fun SetupNavGraph(navController: NavHostController = rememberNavController()) {
@@ -21,6 +22,9 @@ fun SetupNavGraph(navController: NavHostController = rememberNavController()) {
         }
         composable ( route = Screen.FormBaru.route ) {
             DetailScreen(navController)
+        }
+        composable(route = Screen.RecycleBin.route) {
+            RecycleBinScreen(navController)
         }
         composable (
             route = Screen.FormUbah.route,

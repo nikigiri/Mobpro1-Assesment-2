@@ -12,4 +12,5 @@ import androidx.room.PrimaryKey
         val deadline: String,
         val prioritas: String,
         val tanggal : String,
+        val isDeleted: Boolean = false
     )

@@ -21,7 +21,6 @@ fun DisplayAlertDialog(
                 text = stringResource(R.string.pesan_hapus)
             )
         },
-
         confirmButton = {
             TextButton(
                 onClick = { onConfirmation() }
@@ -31,7 +30,6 @@ fun DisplayAlertDialog(
                 )
             }
         },
-
         dismissButton = {
             TextButton(
                 onClick = { onDismissRequest() }
@@ -47,7 +45,6 @@ fun DisplayAlertDialog(
         }
     )
 }
-
 @Preview(showBackground = true)
 @Preview(
     uiMode = Configuration.UI_MODE_NIGHT_YES,

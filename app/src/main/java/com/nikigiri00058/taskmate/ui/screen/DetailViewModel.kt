@@ -13,19 +13,16 @@ import java.util.Locale
 class DetailViewModel(
     private val dao: TugasDao
 ) : ViewModel() {
-
     private val formatter = SimpleDateFormat(
         "dd MMM yyyy HH:mm",
         Locale.getDefault()
     )
-
     fun insert(
         judul: String,
         deskripsi: String,
         prioritas: String,
         deadline: String
     ) {
-
         val tugas = Tugas(
             judul = judul,
             deskripsi = deskripsi,
@@ -33,12 +30,10 @@ class DetailViewModel(
             deadline = deadline,
             tanggal = formatter.format(Date())
         )
-
         viewModelScope.launch(Dispatchers.IO) {
             dao.insert(tugas)
         }
     }
-
     suspend fun getTugas(id: Long): Tugas? {
         return dao.getTugasById(id)
     }
@@ -64,11 +59,19 @@ class DetailViewModel(
             dao.update(tugas)
         }
     }
-
     fun delete(id: Long) {
-
         viewModelScope.launch(Dispatchers.IO) {
-            dao.deleteById(id)
+            dao.softDelete(id)
+        }
+    }
+    fun deletePermanent(id: Long) {
+        viewModelScope.launch(Dispatchers.IO) {
+            dao.deletePermanent(id)
+        }
+    }
+    fun restore(id: Long) {
+        viewModelScope.launch(Dispatchers.IO) {
+            dao.restore(id)
         }
     }
 }

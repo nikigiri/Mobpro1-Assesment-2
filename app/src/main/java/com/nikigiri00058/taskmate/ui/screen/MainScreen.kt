@@ -1,5 +1,10 @@
 package com.nikigiri00058.taskmate.ui.screen
 
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
+import com.nikigiri00058.taskmate.ui.util.getDeadlineColor
+import com.nikigiri00058.taskmate.ui.util.getPriorityColor
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.clickable
@@ -75,6 +80,17 @@ fun MainScreen(navController: NavHostController) {
                 actions = {
                     IconButton(
                         onClick = {
+                            navController.navigate(Screen.RecycleBin.route)
+                        }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Delete,
+                            contentDescription = "Recycle Bin",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    IconButton(
+                        onClick = {
                             CoroutineScope(Dispatchers.IO).launch {
                                 dataStore.saveLayout(!showList)
                             }
@@ -85,6 +101,7 @@ fun MainScreen(navController: NavHostController) {
                                 painterResource(R.drawable.outline_view_list_24)
                             else
                                 painterResource(R.drawable.outline_grid_view_24),
+
                             contentDescription = stringResource(
                                 if (showList) R.string.grid else R.string.list
                             ),
@@ -181,18 +198,24 @@ fun ListItem(task: Tugas, onClick: () -> Unit) {
             Text(
                 text = "📅 ${task.deadline}",
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary
+                color = getDeadlineColor(task.deadline)
             )
-            Text(
-                text = "• ${task.prioritas}",
-                style = MaterialTheme.typography.bodySmall,
-                color = when (task.prioritas) {
-                    "Tinggi" -> MaterialTheme.colorScheme.error
-                    "Sedang" -> MaterialTheme.colorScheme.tertiary
-                    else -> MaterialTheme.colorScheme.outline
-                }
-            )
+            Surface (
+                shape = RoundedCornerShape(12.dp),
+                color = getPriorityColor(task.prioritas).copy(alpha = 0.2f)
+            ) {
+                Text(
+                    text = task.prioritas,
+                    color = getPriorityColor(task.prioritas),
+                    modifier = Modifier.padding(
+                        horizontal = 8.dp,
+                        vertical = 4.dp
+                    ),
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
         }
+
         Text(
             text = task.tanggal,
             style = MaterialTheme.typography.bodySmall,
@@ -228,17 +251,22 @@ fun GridItem(task: Tugas, onClick: () -> Unit) {
             Text(
                 text = "📅 ${task.deadline}",
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary
+                color = getDeadlineColor(task.deadline)
             )
-            Text(
-                text = task.prioritas,
-                style = MaterialTheme.typography.bodySmall,
-                color = when (task.prioritas) {
-                    "Tinggi" -> MaterialTheme.colorScheme.error
-                    "Sedang" -> MaterialTheme.colorScheme.tertiary
-                    else -> MaterialTheme.colorScheme.outline
-                }
-            )
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = getPriorityColor(task.prioritas).copy(alpha = 0.2f)
+            ) {
+                Text(
+                    text = task.prioritas,
+                    color = getPriorityColor(task.prioritas),
+                    modifier = Modifier.padding(
+                        horizontal = 8.dp,
+                        vertical = 4.dp
+                    ),
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
         }
     }
 }
